@@ -5,7 +5,7 @@ var version = "v1.4.1"
 var owner = "Giovanni Lupo"
 
 client.connect({
-	token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+	token: "YOUR TOKEN"
 });
 
 client.Dispatcher.on(Events.GATEWAY_READY, e => {
@@ -230,7 +230,7 @@ e.message.channel.sendMessage("", false, {
 			console.log(client.User.username + "4 is now being disconnected.");
 			setTimeout(function() {
 				client.disconnect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 
 			}, 500);
@@ -278,13 +278,13 @@ e.message.channel.sendMessage("", false, {
 			setTimeout(function() {
 
 				client.disconnect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 
 			}, 500);
 			setTimeout(function() {
 				client.connect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 				e.message.channel.sendMessage("", false, {
 					color: 0x8ff442,

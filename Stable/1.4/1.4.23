@@ -17,7 +17,7 @@ var owner = "Giovanni Lupo";
 var wake = "june";
 //other vars are somewhere else in the code (sorry! it only works there!)
 client.connect({
-	token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+	token: "YOUR TOKEN"
 });
 
 client.Dispatcher.on(Events.GATEWAY_READY, e => {
@@ -228,7 +228,7 @@ client.Dispatcher.on(Events.MESSAGE_CREATE, e => {
 			console.log(client.User.username + "4 is now being disconnected.");
 			setTimeout(function() {
 				client.disconnect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 
 			}, 500);
@@ -276,13 +276,13 @@ client.Dispatcher.on(Events.MESSAGE_CREATE, e => {
 			setTimeout(function() {
 
 				client.disconnect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 
 			}, 500);
 			setTimeout(function() {
 				client.connect({
-					token: "Mjg2Mjg4MjE0OTI5NTcxODQw.C5eiPg.-Q2fmuIV_34LLCt87KeMFI8uraQ"
+					token: "YOUR TOKEN"
 				});
 				e.message.channel.sendMessage("", false, {
 					color: 0x8ff442,
