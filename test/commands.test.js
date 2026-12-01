@@ -46,13 +46,13 @@ test("hello, help, status and servers reply in the channel", async () => {
 test("tell forwards the message to the owner", async () => {
   const { message, ctx, sent } = setup("june tell gio the build is red");
   assert.equal(await handleMessage(message, ctx), "tell");
-  assert.match(sent.owner[0].embeds[0].fields[0].value, /the build is red/);
+  assert.match(sent.owner[0].embeds[0].description, /the build is red/);
 });
 
 test("note DMs the author", async () => {
   const { message, ctx, sent } = setup("june note buy milk");
   await handleMessage(message, ctx);
-  assert.match(sent.author[0].embeds[0].fields[0].value, /buy milk/);
+  assert.match(sent.author[0].embeds[0].description, /buy milk/);
 });
 
 test("embeds never carry empty names", async () => {
@@ -94,4 +94,15 @@ test("help shows the wake word when it differs from the nickname", async () => {
   const help = sent.channel[0].embeds[0].fields[0].value;
   assert.match(help, /^-Jay Help/);
   assert.doesNotMatch(help, /-June /);
+});
+
+test("long notes and forwards keep their full text", async () => {
+  const long = "june note " + "x".repeat(1990);
+  let s = setup(long);
+  await handleMessage(s.message, s.ctx);
+  assert.equal(s.sent.author[0].embeds[0].description, long);
+  const tell = "june tell gio " + "y".repeat(1986);
+  s = setup(tell);
+  await handleMessage(s.message, s.ctx);
+  assert.equal(s.sent.owner[0].embeds[0].description, tell);
 });
