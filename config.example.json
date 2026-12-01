@@ -1,0 +1,14 @@
+{
+  "token": "YOUR_BOT_TOKEN",
+  "ownerId": "YOUR_DISCORD_USER_ID",
+  "owner": "First Last",
+  "ownerNick": "First",
+  "ownerUsername": "@username",
+  "company": "Gi-OS",
+  "wake": "june",
+  "nick": "June",
+  "name": "June4",
+  "host": "my own server",
+  "status": "Ask me for Help!",
+  "reconnectTimeoutMinutes": 5
+}
