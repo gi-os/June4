@@ -86,3 +86,12 @@ test("owner can reboot", async () => {
   assert.deepEqual(calls, ["reboot"]);
   assert.equal(sent.channel.length, 2);
 });
+
+test("help shows the wake word when it differs from the nickname", async () => {
+  const { message, ctx, sent } = setup("jay help");
+  ctx.config = { ...config, wake: "jay" };
+  assert.equal(await handleMessage(message, ctx), "help");
+  const help = sent.channel[0].embeds[0].fields[0].value;
+  assert.match(help, /^-Jay Help/);
+  assert.doesNotMatch(help, /-June /);
+});
