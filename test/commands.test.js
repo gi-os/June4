@@ -106,3 +106,18 @@ test("long notes and forwards keep their full text", async () => {
   await handleMessage(s.message, s.ctx);
   assert.equal(s.sent.owner[0].embeds[0].description, tell);
 });
+
+test("admin commands still run when the channel rejects embeds", async () => {
+  for (const [cmd, call] of [["june disconnect", "disconnect"], ["june reboot", "reboot"], ["june terminate 42", "terminate"]]) {
+    const { message, ctx, calls } = setup(cmd, "owner");
+    message.channel.send = async () => { throw new Error("Missing Permissions"); };
+    const orig = console.error;
+    console.error = () => {};
+    try {
+      await handleMessage(message, ctx);
+    } finally {
+      console.error = orig;
+    }
+    assert.deepEqual(calls, [call]);
+  }
+});
