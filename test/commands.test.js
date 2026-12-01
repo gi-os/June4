@@ -37,7 +37,7 @@ test("ignores unrelated messages and bots", async () => {
 
 test("hello, help, status and servers reply in the channel", async () => {
   for (const [content, kind] of [["June hello", "hello"], ["june help", "help"], ["june status", "status"], ["june servers", "servers"]]) {
-    const { message, ctx, sent } = setup(content);
+    const { message, ctx, sent } = setup(content, "owner");
     assert.equal(await handleMessage(message, ctx), kind);
     assert.equal(sent.channel.length, 1);
   }
@@ -64,7 +64,7 @@ test("embeds never carry empty names", async () => {
 });
 
 test("admin commands are owner only", async () => {
-  for (const cmd of ["june disconnect", "june reboot", "june terminate 42"]) {
+  for (const cmd of ["june disconnect", "june reboot", "june terminate 42", "june servers"]) {
     const { message, ctx, calls } = setup(cmd);
     assert.equal(await handleMessage(message, ctx), "denied");
     assert.deepEqual(calls, []);
