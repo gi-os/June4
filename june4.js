@@ -76,6 +76,7 @@ const ctx = {
   ping: () => Math.max(0, Math.round(current().ws.ping)),
   guildNames: () => current().guilds.cache.map((g) => g.name),
   fetchUser: (id) => current().users.fetch(id),
+  fetchChannel: (id) => current().channels.fetch(id),
   disconnect: async () => {
     console.log(`${config.name} is now disconnecting.`);
     setTimeout(() => connection.stop().then(() => process.exit(0)), 500);

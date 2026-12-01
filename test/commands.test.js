@@ -8,17 +8,19 @@ const config = {
 };
 
 function setup(content, authorId = "someone") {
-  const sent = { channel: [], author: [], owner: [] };
+  const sent = { channel: [], author: [], owner: [], fresh: [] };
   const calls = [];
   const message = {
     content,
     author: { id: authorId, bot: false, send: async (p) => sent.author.push(p) },
+    channelId: "c1",
     channel: { send: async (p) => sent.channel.push(p) },
   };
   const ctx = {
     config, identifier: 42, version: "v1.7.0",
     isConnected: () => true, ping: () => 10, guildNames: () => ["A", "B"],
     fetchUser: async () => ({ send: async (p) => sent.owner.push(p) }),
+    fetchChannel: async (id) => ({ send: async (p) => sent.fresh.push([id, p]) }),
     disconnect: async () => calls.push("disconnect"),
     reboot: async () => calls.push("reboot"),
     terminate: async () => calls.push("terminate"),
@@ -84,7 +86,10 @@ test("owner can reboot", async () => {
   const { message, ctx, calls, sent } = setup("june reboot", "owner");
   assert.equal(await handleMessage(message, ctx), "reboot");
   assert.deepEqual(calls, ["reboot"]);
-  assert.equal(sent.channel.length, 2);
+  assert.equal(sent.channel.length, 1);
+  assert.equal(sent.fresh.length, 1);
+  assert.equal(sent.fresh[0][0], "c1");
+  assert.match(sent.fresh[0][1].embeds[0].author.name, /Reboot Menu/);
 });
 
 test("help shows the wake word when it differs from the nickname", async () => {
